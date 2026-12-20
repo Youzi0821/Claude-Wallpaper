@@ -6,9 +6,27 @@
 
 **[下载一键安装器 · Windows x64](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe)** · [完整 ZIP 和校验文件](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest) · [排查问题](#排查问题) · [English](#english)
 
-独立社区项目。需自行安装 Claude 桌面端和 Steam 版 Wallpaper Engine，运行环境为 Windows x64 和 .NET Framework 4.8。安装器未签名，请从本仓库的 Releases 下载。发布包不含壁纸。
+独立社区项目。需自行安装 Claude 桌面端和 Steam 版 Wallpaper Engine，运行环境为 Windows x64 和 .NET Framework 4.8。发布包不含壁纸。
 
 ## 一键安装
+
+> [!IMPORTANT]
+> **看到“Windows 已保护你的电脑”或“未知发布者”？** 本项目的安装器和插件目前没有数字签名。Windows 可能无法验证发布者，[SmartScreen](https://learn.microsoft.com/zh-cn/windows/apps/package-and-deploy/smartscreen-reputation) 也可能因下载信誉不足而提醒你。单凭这类提示不能判定文件含有病毒。
+>
+> 只从[本项目的 Releases](https://github.com/Youzi0821/Claude-Wallpaper/releases) 下载。若安全软件明确检出木马、病毒等威胁，或校验值不一致，**请勿运行**，也不要关闭防护或添加排除项。
+
+<details>
+<summary>如何核对下载文件的 SHA-256？</summary>
+
+在下载目录打开 PowerShell，运行下面的命令。如果下载的是 ZIP，请把文件名换成实际的 ZIP 文件名。
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ClaudeWallpaper-Setup.exe
+```
+
+用记事本打开同一版本、同一文件名对应的 `.sha256` 文件，逐位比对开头的 64 个字符和命令输出的 `Hash` 值，忽略大小写。校验一致只能确认文件与发布页提供的校验值相符，不能证明程序绝对安全。
+
+</details>
 
 1. 首次使用 Claude 请先打开一次，再从应用菜单选择 **退出**。若有独立版壁纸伴侣，也从系统托盘退出。
 2. 双击 **[ClaudeWallpaper-Setup.exe](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe)**，等到安装完成提示。单文件已内置插件，无需下载其他文件。如果下载的是完整 ZIP，请先完整解压，再双击 **Install.cmd**。
@@ -91,7 +109,9 @@
 
 ## English
 
-An independent Windows x64 companion that displays Wallpaper Engine projects behind Claude Desktop. Quit Claude Desktop and any running companion, then run the [standalone installer](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe) or extract the full release ZIP and run `Install.cmd`. No administrator privileges are required. Start Wallpaper Engine and Claude after installation. Run the installer again to update or uninstall. Keep local configuration backups private. Click to choose a wallpaper, drag to move, scroll to resize, or right-click to toggle idle animation. Optional text protection captures window pixels in local memory. Only use trusted web wallpapers.
+An independent Windows x64 companion that displays Wallpaper Engine projects behind Claude Desktop. These binaries are unsigned. A SmartScreen reputation warning alone does not indicate malware. Verify the matching SHA-256 checksum before running. If the hash differs or antivirus software detects a specific threat, do not run the file.
+
+Quit Claude Desktop and any running companion, then run the [standalone installer](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe) or extract the full release ZIP and run `Install.cmd`. No administrator privileges are required. Start Wallpaper Engine and Claude after installation. Run the installer again to update or uninstall. Keep local configuration backups private. Click to choose a wallpaper, drag to move, scroll to resize, or right-click to toggle idle animation. Optional text protection captures window pixels in local memory. Only use trusted web wallpapers.
 
 ## 许可 / License
 
