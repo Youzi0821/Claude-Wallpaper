@@ -8,4 +8,13 @@ if($LASTEXITCODE){throw 'Build failed'}
 $test=Start-Process -FilePath "$PSScriptRoot\bin\ClaudeWallpaper.exe" -ArgumentList '--test' -WindowStyle Hidden -Wait -PassThru
 Get-Content -LiteralPath "$PSScriptRoot\bin\checks.txt" -Encoding UTF8
 if($test.ExitCode){throw 'Checks failed'}
+$common = @('/nologo','/codepage:65001','/platform:x64','/optimize+',
+    '/reference:System.Web.Extensions.dll','/reference:System.Windows.Forms.dll',
+    '/resource:bin\ClaudeWallpaper.exe,ClaudeWallpaper.exe','installer\Config.cs','installer\Installer.cs')
+& "$fw\csc.exe" /target:winexe /win32icon:ClaudeWall.ico /out:bin\ClaudeWallpaper-Setup.exe @common
+if ($LASTEXITCODE) { throw 'Setup build failed' }
+& "$fw\csc.exe" /target:exe /main:ClaudeWall.Setup.InstallerTests /out:bin\InstallerTests.exe @common installer\InstallerTests.cs
+if ($LASTEXITCODE) { throw 'Setup tests build failed' }
+& "$PSScriptRoot\bin\InstallerTests.exe"
+if ($LASTEXITCODE) { throw 'Setup tests failed' }
 } finally { Pop-Location }

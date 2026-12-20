@@ -241,7 +241,7 @@ internal sealed class DesktopExtension : IDisposable {
          var requested=Convert.ToString(args["protocolVersion"]);
          if(Array.IndexOf(new[]{"2024-11-05","2025-03-26","2025-06-18","2025-11-25","2026-07-28"},requested)>=0)version=requested;
         }
-        result=new{protocolVersion=version,capabilities=new{tools=new{}},serverInfo=new{name="claude-wallpaper",version="2.0.0"}};break;
+        result=new{protocolVersion=version,capabilities=new{tools=new{}},serverInfo=new{name="claude-wallpaper",version="2.1.0"}};break;
        case "ping":result=new{};break;
        case "tools/list":result=new{tools=new object[0]};break;
        case "resources/list":result=new{resources=new object[0]};break;
