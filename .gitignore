@@ -1,0 +1,12 @@
+/dist/
+/bin/
+/obj/
+*.exe
+*.pdb
+*.zip
+checks.txt
+*-test.png
+claude_desktop_config.json
+.env*
+.vs/
+.vscode/
