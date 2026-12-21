@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$version = '2.2.0'
+$version = '2.3.0'
 $name = "Claude-Wallpaper-$version-win-x64"
 & "$PSScriptRoot\build.ps1"
 $dist = Join-Path $PSScriptRoot 'dist'

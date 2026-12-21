@@ -30,7 +30,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ClaudeWallpaper-Setup.exe
 
 1. 首次使用 Claude 请先打开一次，再从应用菜单选择 **退出**。若有独立版壁纸伴侣，也从系统托盘退出。
 2. 双击 **[ClaudeWallpaper-Setup.exe](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe)**，等到安装完成提示。单文件已内置插件，无需下载其他文件。如果下载的是完整 ZIP，请先完整解压，再双击 **Install.cmd**。
-3. 启动 Wallpaper Engine 和 Claude，单击右下角橙发人物，选择壁纸并点 **应用到 Claude**。可按名称或工坊 ID 搜索。只运行你信任的网页壁纸，网页脚本由 Wallpaper Engine 执行。
+3. 启动 Wallpaper Engine 和 Claude，单击右下角橙发人物，选择壁纸并点 **应用到 Claude**。可按名称或工坊 ID 搜索，也可在顶部切到 **画面调节** 实时调节模糊、亮度、对比度、饱和度、适配构图、水平翻转、透明度、暗化与播放速度（`0.25x–2.00x`）。只运行你信任的网页壁纸，网页脚本由 Wallpaper Engine 执行。
 
 安装在当前用户的 `%LOCALAPPDATA%\ClaudeWallpaper\app`，不需要管理员权限。安装后可以移走下载文件。程序不会强制退出或自动重启 Claude。
 
@@ -60,6 +60,15 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ClaudeWallpaper-Setup.exe
 如果已有 `mcpServers`，只将 `"claude-wallpaper"` 这一项并入原对象，注意逗号。保存后重新启动 Claude。首次使用需手动选择一张壁纸，之后会尝试恢复上次启用的项目。
 
 </details>
+
+## 画面调节与播放速度
+
+在设置面板顶部切换到 **「画面调节」**，所有滑块均实时生效，双击任意参数名称可单独复位，也可按分组或一键「全部重置」，设置自动保存到 `options.ini`：
+
+- **画面滤镜**（视频壁纸通过内建 HLSL `ps_2_0` GPU 着色器 + 高斯模糊渲染）：壁纸模糊（`0–30 px`）、亮度（`30%–200%`）、对比度（`30%–200%`）、饱和度（`0%–200%`）。
+- **构图与适配**：适配模式（`覆盖 / 填充 / 居中 / 拉伸`）、水平翻转、水平/垂直位置（`0%–100%`）、缩放（`50%–200%`）。
+- **底色、遮罩与倍速**：壁纸透明度（`0%–100%`）、暗化遮罩（`0%–100%`）、播放速度（`0.25x–2.00x`，附快捷倍速档位）。
+- 视频壁纸由内置 GPU 舞台原生硬件解码（支持 H.264 / HEVC 等，隐藏自动暂停，异常自动回退 Wallpaper Engine）；动态场景与网页壁纸由 Wallpaper Engine 渲染，实时支持壁纸强度、壁纸透明度与暗化遮罩。
 
 ## 挂件操作
 
@@ -115,7 +124,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ClaudeWallpaper-Setup.exe
 
 An independent Windows x64 companion that displays Wallpaper Engine projects behind Claude Desktop. These binaries are unsigned. A SmartScreen reputation warning alone does not indicate malware. Verify the matching SHA-256 checksum before running. If the hash differs or antivirus software detects a specific threat, do not run the file.
 
-Quit Claude Desktop and any running companion, then run the [standalone installer](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe) or extract the full release ZIP and run `Install.cmd`. No administrator privileges are required. Start Wallpaper Engine and Claude after installation. Run the installer again to update or uninstall. Keep local configuration backups private. Click to choose a wallpaper, drag to move, scroll to resize, or right-click to toggle idle animation. Hover over her hair to see a blush and floating hearts. Stroke left or right to repeat. This also works with idle gestures turned off. Optional text protection captures window pixels in local memory. Only use trusted web wallpapers.
+Quit Claude Desktop and any running companion, then run the [standalone installer](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe) or extract the full release ZIP and run `Install.cmd`. No administrator privileges are required. Start Wallpaper Engine and Claude after installation. Run the installer again to update or uninstall. Keep local configuration backups private. Click to choose a wallpaper or switch to the **画面调节** tab for real-time GPU filters (blur, brightness, contrast, saturation), framing (cover/contain/center/stretch, horizontal flip, position, zoom), opacity/darken scrim, and 0.25x–2.00x video playback speed. Drag to move, scroll to resize, or right-click to toggle idle animation. Hover over her hair to see a blush and floating hearts. Stroke left or right to repeat. This also works with idle gestures turned off. Optional text protection captures window pixels in local memory. Only use trusted web wallpapers.
 
 ## 许可 / License
 

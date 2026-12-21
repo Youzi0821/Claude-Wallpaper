@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace ClaudeWall.Setup {
     internal static class Installer {
-        const string Title = "Claude Wallpaper · 2.2.0";
+        const string Title = "Claude Wallpaper · 2.3.0";
         const string Filename = "claude_desktop_config.json";
         static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
 
