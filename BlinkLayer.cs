@@ -16,9 +16,11 @@ internal sealed class BlinkLayer : FrameworkElement {
  readonly Random rng=new Random();
  readonly ScaleTransform breath=new ScaleTransform();
  readonly RotateTransform tilt=new RotateTransform();
+ // The parent origin is near the waist. Pivot a wink at the collar.
+ internal readonly RotateTransform Lean=new RotateTransform(0,0,-458);
  readonly DoubleAnimationUsingKeyFrames blink=new DoubleAnimationUsingKeyFrames();
  bool active;
- static readonly DependencyProperty Closure=DependencyProperty.Register("Closure",typeof(double),typeof(BlinkLayer),
+ internal static readonly DependencyProperty Closure=DependencyProperty.Register("Closure",typeof(double),typeof(BlinkLayer),
   new FrameworkPropertyMetadata(0.0,FrameworkPropertyMetadataOptions.AffectsRender));
  public BlinkLayer(BitmapSource source,FrameworkElement body){
   art=source;IsHitTestVisible=false;
@@ -27,7 +29,7 @@ internal sealed class BlinkLayer : FrameworkElement {
   lash=new LinearGradientBrush(Color.FromRgb(132,57,44),Color.FromRgb(52,27,26),0);
   skin.Freeze();face.Freeze();lash.Freeze();
   var transforms=new TransformGroup();
-  transforms.Children.Add(breath);transforms.Children.Add(tilt);
+  transforms.Children.Add(Lean);transforms.Children.Add(breath);transforms.Children.Add(tilt);
   body.RenderTransformOrigin=new Point(.5,.98);
   body.RenderTransform=transforms;
   blink.KeyFrames.Add(new LinearDoubleKeyFrame(0,TimeSpan.Zero));
@@ -40,6 +42,12 @@ internal sealed class BlinkLayer : FrameworkElement {
    BeginAnimation(Closure,blink);
    timer.Interval=TimeSpan.FromMilliseconds(rng.Next(3300,6900));
   };
+ }
+ internal void Wink(DoubleAnimationUsingKeyFrames wink){
+  timer.Stop();
+  BeginAnimation(Closure,wink);
+  timer.Interval=TimeSpan.FromMilliseconds(rng.Next(2300,4100));
+  timer.Start();
  }
  static DoubleAnimation Cycle(double from,double to){
   var cycle=new DoubleAnimation(from,to,TimeSpan.FromSeconds(2.1)){

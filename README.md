@@ -63,12 +63,16 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ClaudeWallpaper-Setup.exe
 
 ## 挂件操作
 
+把鼠标移到橙发人物头顶，无需点击，她会轻轻低头、闭眼脸红，旁边飘出爱心。左右来回摸会再次触发，停着不动不会循环。
+
+待机时，人物会眨眼和呼吸，约每 5–8 秒做一个动作。比耶挥手、花朵发饰旋转闪光、长发轻摆、握拳加油、歪头眨眼会随机轮换，每轮各出现一次。悬停、拖动、打开右键菜单或隐藏窗口时，待机动作暂停。
+
 | 操作 | 效果 |
 | --- | --- |
 | 单击人物 | 打开壁纸设置 |
 | 按住左键拖动 | 移动挂件，保存相对位置 |
 | 悬停并滚动滚轮 | 每格调整 8 个逻辑像素，范围 48–192 |
-| 右键 | 选择尺寸或开关眨眼、呼吸动画，默认大小为 104 |
+| 右键 | 选择尺寸或开关待机动画，默认大小为 104。关闭待机动画后仍可摸头 |
 | 点击「恢复默认」 | 停止壁纸并取消下次自动恢复，挂件仍保留 |
 
 ## 工作方式与隐私
@@ -111,7 +115,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ClaudeWallpaper-Setup.exe
 
 An independent Windows x64 companion that displays Wallpaper Engine projects behind Claude Desktop. These binaries are unsigned. A SmartScreen reputation warning alone does not indicate malware. Verify the matching SHA-256 checksum before running. If the hash differs or antivirus software detects a specific threat, do not run the file.
 
-Quit Claude Desktop and any running companion, then run the [standalone installer](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe) or extract the full release ZIP and run `Install.cmd`. No administrator privileges are required. Start Wallpaper Engine and Claude after installation. Run the installer again to update or uninstall. Keep local configuration backups private. Click to choose a wallpaper, drag to move, scroll to resize, or right-click to toggle idle animation. Optional text protection captures window pixels in local memory. Only use trusted web wallpapers.
+Quit Claude Desktop and any running companion, then run the [standalone installer](https://github.com/Youzi0821/Claude-Wallpaper/releases/latest/download/ClaudeWallpaper-Setup.exe) or extract the full release ZIP and run `Install.cmd`. No administrator privileges are required. Start Wallpaper Engine and Claude after installation. Run the installer again to update or uninstall. Keep local configuration backups private. Click to choose a wallpaper, drag to move, scroll to resize, or right-click to toggle idle animation. Hover over her hair to see a blush and floating hearts. Stroke left or right to repeat. This also works with idle gestures turned off. Optional text protection captures window pixels in local memory. Only use trusted web wallpapers.
 
 ## 许可 / License
 
